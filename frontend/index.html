@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeGuard AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <b class="logo">CodeGuard <span>AI</span></b>
+  <nav><a href="#scan">Scan</a><a href="#history">History</a></nav>
+</header>
+<main>
+  <section id="scan">
+    <h1>Find security flaws in your code</h1>
+    <p class="muted">Upload files or a ZIP, or paste code. Your code is only read, never run.</p>
+    <div class="card form">
+      <div id="drop" class="drop">
+        Drop supported code files or ZIPs here, or choose them:
+        <input id="file" type="file" accept=".py,.js,.ts,.jsx,.tsx,.java,.php,.go,.rb,.html,.c,.cpp,.cs,.zip" multiple>
+        <small class="muted upload-help">Up to 10 code files per scan; 1 MB per file. ZIP uploads are supported.</small>
+      </div>
+      <div id="file-selection" class="file-selection" hidden>
+        <div class="row file-selection-header">
+          <strong>Selected files</strong>
+          <button id="clear-files" type="button">Remove all</button>
+        </div>
+        <ul id="selected-files" class="selected-files" aria-live="polite"></ul>
+      </div>
+      <textarea id="code" rows="6" placeholder="Or paste code here" aria-label="Paste code"></textarea>
+      <div class="row">
+        <button id="go" class="primary">Scan code</button>
+        <span id="msg" class="muted" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" hidden>
+    <h2 id="title">Results</h2>
+    <div id="progress-wrap" class="progress-wrap" hidden>
+      <progress id="progress" max="1" value="0"></progress>
+      <span id="progress-label" class="muted"></span>
+    </div>
+    <p class="muted disclaimer">The risk score reflects findings matched by the current rules. It is not a probability or a guarantee that code is safe; scans can miss issues.</p>
+    <div id="summary" class="stats"></div>
+    <div class="split">
+      <div class="card"><h3>Findings</h3><div id="list" class="list"></div></div>
+      <div class="card" id="detail"></div>
+    </div>
+  </section>
+
+  <section id="history">
+    <h2>Recent scans</h2>
+    <div class="card"><table><thead><tr><th>Scan</th><th>Files</th><th>Status</th><th>Risk score</th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
